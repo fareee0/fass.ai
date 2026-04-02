@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuss.ai | Deep Architect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'generator/style.css' %}">
+</head>
+<body>
+    <header>
+        <div class="brand">
+            <i class="ri-terminal-window-fill ri-xl" style="color: var(--accent);"></i>
+            <div>Fuss<span>.ai</span> <span>PRO</span></div>
+        </div>
+
+        <div style="display: flex; gap: 20px; align-items: center;">
+            <div class="model-selector">
+                <i class="ri-cpu-line"></i>
+                <span>TRANSFORMER_ANN_V4.2</span>
+                <i class="ri-arrow-down-s-line"></i>
+            </div>
+            <div style="width: 1px; height: 16px; background: var(--border);"></div>
+            <i class="ri-user-6-line ri-lg" style="color: var(--text-secondary); cursor: pointer;"></i>
+        </div>
+    </header>
+
+    <main>
+        <aside class="sidebar">
+            <div class="nav-section">
+                <h6>Main Workspace</h6>
+                <div class="nav-item active">
+                    <i class="ri-sparkling-fill"></i>
+                    <span>AI Design Architect</span>
+                </div>
+                <div class="nav-item">
+                    <i class="ri-stack-line"></i>
+                    <span>Project Assets</span>
+                </div>
+                <div class="nav-item">
+                    <i class="ri-database-2-line"></i>
+                    <span>Training Data</span>
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <h6>Neural Graph</h6>
+                <div class="node-graph">
+                    <div class="network">
+                        <div class="dot active"></div>
+                        <div style="width: 20%; height: 1px; background: var(--accent-dim);"></div>
+                        <div class="dot active"></div>
+                        <div style="width: 20%; height: 1px; background: var(--accent-dim);"></div>
+                        <div class="dot active"></div>
+                    </div>
+                    <div style="margin-top: 12px; font-size: 0.65rem; color: var(--text-muted); text-align: center; font-family: var(--font-mono);">
+                        SYNC_RATE: 98.4%
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <i class="ri-git-branch-line"></i>
+                    <span>ANN Layers History</span>
+                </div>
+                <div class="nav-item">
+                    <i class="ri-pulse-line"></i>
+                    <span>DL Performance Log</span>
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <h6>Agentic Artifacts</h6>
+                <div id="artifactList">
+                    <div class="nav-item">
+                        <i class="ri-file-code-line"></i>
+                        <span>index.html</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: auto; padding: 0 16px 20px;">
+                <div style="background: #0a0a0c; border: 1px solid var(--border); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 0.75rem; color: var(--accent); margin-bottom: 8px; font-weight: bold; letter-spacing: 1px;">AGENT_VRAM_POOL</div>
+                    <div style="height: 4px; background: #000; border-radius: 2px; overflow: hidden;">
+                        <div style="width: 72%; height: 100%; background: var(--accent); border-radius: 2px; box-shadow: 0 0 15px var(--accent);"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.65rem; color: var(--text-muted); margin-top: 10px; font-family: var(--font-mono);">
+                        <span>ACTIVE_NODES: 12</span>
+                        <span>72%</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <section class="workspace" style="flex: 1; display: flex; flex-direction: column;">
+            <div class="workspace-header">
+                <div class="ws-tab active" onclick="switchTab('chat')">
+                    <i class="ri-chat-3-line"></i>
+                    MISSION_CONTROL
+                </div>
+                <div class="ws-tab" id="codeTab" onclick="switchTab('code')">
+                    <i class="ri-code-s-slash-line"></i>
+                    SYNTHESIZED_CODE
+                    <span id="typing-indicator" style="display:none; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: glow-pulse 1s infinite;"></span>
+                </div>
+                <div class="ws-tab" onclick="switchTab('plan')">
+                    <i class="ri-draft-line"></i>
+                    BUILD_PLAN
+                </div>
+            </div>
+
+            <!-- Chat Tab -->
+            <div id="chat-content" class="tab-content active">
+                <div class="chat-scroller" id="messageBox">
+                    <div class="msg-wrapper ai">
+                        <div class="msg-icon"><i class="ri-robot-2-line" style="color: var(--accent);"></i></div>
+                        <div class="msg-content">
+                            <strong>Neural Core Online.</strong><br>
+                            Fuss.ai is ready to synthesize full-stack architectures. I am now capable of generating Python backend algorithms and complex data models. Describe your project to begin.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Code Tab -->
+            <div id="code-content" class="tab-content">
+                <div id="codeViewer" class="code-viewer">/* ARCHITECT_IDLE: Awaiting prompt... */</div>
+            </div>
+
+            <!-- Plan Tab -->
+            <div id="plan-content" class="tab-content" style="padding: 40px; color: var(--text-secondary);">
+                <h4 style="color: white; margin-bottom: 20px;">Agentic Build Plan</h4>
+                <div id="planList" style="display: flex; flex-direction: column; gap: 16px;">
+                    <div style="display: flex; align-items: center; gap: 12px; font-size: 0.85rem; opacity: 0.5;">
+                        <i class="ri-checkbox-circle-line"></i>
+                        <span>System Initialization</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px; font-size: 0.85rem; opacity: 0.5;">
+                        <i class="ri-checkbox-blank-circle-line"></i>
+                        <span>Neural Prompt Analysis</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px; font-size: 0.85rem; opacity: 0.5;">
+                        <i class="ri-checkbox-blank-circle-line"></i>
+                        <span>Backend Node Synthesis</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px; font-size: 0.85rem; opacity: 0.5;">
+                        <i class="ri-checkbox-blank-circle-line"></i>
+                        <span>UI Component Engineering</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Terminal Console for AI Thinking -->
+            <div id="ai-terminal" style="display: none; background: #000; height: 160px; border-top: 1px solid var(--border); padding: 16px; font-family: var(--font-mono); font-size: 0.75rem; color: #10b981; overflow-y: auto;">
+                <div id="terminalContent"></div>
+            </div>
+
+            <div class="input-dock">
+                <div class="input-container">
+                    <textarea id="promptBox" placeholder="Describe the professional website you want to build (e.g., Enterprise SaaS, Luxury Real Estate, Creative Studio)..." rows="1"></textarea>
+                    <button class="action-btn" id="generateBtn">
+                        <i class="ri-sparkling-fill" style="margin-right: 8px;"></i>
+                        SYNTHESIZE
+                    </button>
+                </div>
+                <div style="text-align: center; margin-top: 16px; font-size: 0.7rem; color: var(--text-muted); font-family: var(--font-mono);">
+                    Powered by Fuss.ai DL Model V4.2 • Zero Latency Synthesis
+                </div>
+            </div>
+
+            <div class="hud-overlay" id="hudDisplay">
+                <div class="hud-line"><span>ACTIVE_MODEL</span><span>TRANSFORMER_V4.2</span></div>
+                <div class="hud-line"><span>PROCESS_ID</span><span>X_BUILD_882</span></div>
+                <div class="hud-line"><span>SYNT_LOSS</span><span>0.0014</span></div>
+                <div class="hud-line"><span>SYNT_EPOCH</span><span>1024</span></div>
+            </div>
+        </section>
+
+        <section class="preview-pane">
+            <div class="preview-nav">
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <i class="ri-global-line" style="color: var(--accent);"></i>
+                    <div style="color: var(--text-secondary); font-size: 0.75rem; font-family: var(--font-mono);">LIVE_ARCHITECT_VIEW.html</div>
+                </div>
+                <div class="preview-controls">
+                    <div class="ctrl-btn" title="Visual Edit Mode" style="background: var(--accent); color: black; font-size: 0.7rem; padding: 4px 10px; border-radius: 4px; display: flex; align-items: center; gap: 5px;">
+                        <i class="ri-edit-circle-line"></i> EDIT_MODE_ACTIVE
+                    </div>
+                </div>
+            </div>
+
+            <div class="empty-view" id="previewEmpty">
+                <i class="ri-layout-masonry-line ri-4x" style="opacity: 0.2; margin-bottom: 24px;"></i>
+                <h3 style="margin-bottom: 8px; color: white;">Full-Page Architect View</h3>
+                <p>The AI-synthesized website will appear here in a full, editable canvas.</p>
+            </div>
+
+            <iframe id="previewIframe" class="preview-frame" style="display: none;"></iframe>
+        </section>
+    </main>
+
+    <script>
+        const messageBox = document.getElementById('messageBox');
+        const promptBox = document.getElementById('promptBox');
+        const generateBtn = document.getElementById('generateBtn');
+        const previewIframe = document.getElementById('previewIframe');
+        const previewEmpty = document.getElementById('previewEmpty');
+        const hudDisplay = document.getElementById('hudDisplay');
+        const terminal = document.getElementById('ai-terminal');
+        const terminalContent = document.getElementById('terminalContent');
+        const codeViewer = document.getElementById('codeViewer');
+        const typingIndicator = document.getElementById('typing-indicator');
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.ws-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            const selectedTab = [...document.querySelectorAll('.ws-tab')].find(t => t.innerText.toLowerCase().includes(tabId));
+            if(selectedTab) selectedTab.classList.add('active');
+            document.getElementById(`${tabId}-content`).classList.add('active');
+        }
+
+        async function streamCode(code) {
+            switchTab('code');
+            typingIndicator.style.display = 'inline-block';
+            codeViewer.innerHTML = '';
+            
+            // Show first 1000 chars in a typewriter fashion for effect
+            const sample = code.substring(0, 1500);
+            let current = 0;
+            const step = 50;
+            
+            return new Promise(res => {
+                const interval = setInterval(() => {
+                    codeViewer.textContent = code.substring(0, current) + '_';
+                    codeViewer.scrollTop = codeViewer.scrollHeight;
+                    current += step;
+                    if(current >= code.length) {
+                        clearInterval(interval);
+                        codeViewer.textContent = code;
+                        typingIndicator.style.display = 'none';
+                        res();
+                    }
+                }, 10);
+            });
+        }
+
+        function appendToTerminal(text, delay = 0) {
+            return new Promise(res => {
+                setTimeout(() => {
+                    const line = document.createElement('div');
+                    line.innerHTML = `<span style="color:var(--accent)">[${new Date().toLocaleTimeString()}]</span> > ${text}`;
+                    terminalContent.appendChild(line);
+                    terminal.scrollTop = terminal.scrollHeight;
+                    res();
+                }, delay);
+            });
+        }
+
+        // Drag and Drop Logic
+        const dock = document.querySelector('.input-container');
+        
+        dock.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dock.style.borderColor = 'var(--accent)';
+            dock.style.background = 'var(--accent-dim)';
+        });
+
+        dock.addEventListener('dragleave', () => {
+            dock.style.borderColor = 'var(--border)';
+            dock.style.background = '#0e0e14';
+        });
+
+        dock.addEventListener('drop', async (e) => {
+            e.preventDefault();
+            dock.style.borderColor = 'var(--border)';
+            dock.style.background = '#0e0e14';
+            
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                await appendToTerminal(`UPLOADING_ASSET: ${files[0].name}...`, 200);
+                await appendToTerminal('ASSET_STATUS: Processing in Neural VRAM...', 500);
+                
+                // Add a visual tag in the message box
+                const tag = document.createElement('div');
+                tag.style.cssText = 'background:var(--accent-dim); color:var(--accent); display:inline-block; padding:4px 10px; border-radius:6px; font-size:0.7rem; margin-top:10px; font-family:var(--font-mono); border:1px solid var(--accent)';
+                tag.innerHTML = `<i class="ri-image-line"></i> ${files[0].name}`;
+                promptBox.parentElement.prepend(tag);
+                
+                updateHUD('ASSET_INDEXING', '0.0088');
+            }
+        });
+
+        function displayFile(filename) {
+            if(currentBundle[filename]) {
+                codeViewer.textContent = currentBundle[filename];
+                switchTab('code');
+                
+                // Highlight the artifact in sidebar
+                document.querySelectorAll('#artifactList .nav-item').forEach(item => {
+                    item.classList.toggle('active', item.querySelector('span').innerText === filename);
+                });
+            }
+        }
+
+        function updateArtifacts(bundle) {
+            const list = document.getElementById('artifactList');
+            list.innerHTML = '';
+            Object.keys(bundle).forEach(filename => {
+                const item = document.createElement('div');
+                item.className = 'nav-item';
+                const icon = filename.endsWith('.py') ? 'ri-terminal-window-line' : 
+                             filename.endsWith('.css') ? 'ri-css3-line' : 
+                             filename.endsWith('.js') ? 'ri-javascript-line' : 'ri-file-code-line';
+                
+                item.innerHTML = `<i class="${icon}"></i><span>${filename}</span>`;
+                item.onclick = () => displayFile(filename);
+                list.appendChild(item);
+            });
+        }
+
+        async function triggerSynthesis() {
+            const prompt = promptBox.value.trim();
+            if(!prompt) return;
+
+            addMessage(prompt, 'user');
+            promptBox.value = '';
+            promptBox.style.height = 'auto';
+
+            terminal.style.display = 'block';
+            terminalContent.innerHTML = '';
+            
+            updateHUD('INITIALIZING_AGENTS', '0.0421');
+
+            await appendToTerminal('ANALYZING_PROMPT: extracting intent...', 500);
+            await appendToTerminal('AGENT_ASSIGNMENT: UI_Designer_Bot, Backend_Scribe', 700);
+            await appendToTerminal('INTEGRATING_PLUGINS: CodeOptimizerV4, NeuralLayoutEngine...', 800);
+            
+            try {
+                const response = await fetch('/generate/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ prompt: prompt })
+                });
+
+                const data = await response.json();
+                
+                if(data.success) {
+                    currentBundle = data.bundle;
+                    updateArtifacts(data.bundle);
+                    
+                    await appendToTerminal('SYNTHESIS_START: Streaming code blocks to Mission Control...', 500);
+                    await streamCode(data.bundle['index.html']);
+                    
+                    await appendToTerminal('NEURAL_LINK: Applying ANN weights to CSS Layouts', 600);
+                    await appendToTerminal('FINALIZING: Packing full-stack assets...', 500);
+                    
+                    addMessage('<strong>Full-stack architecture synthesized.</strong> I have deployed the code to the live preview and Mission Control.', 'ai');
+                    renderOutput(data.bundle['index.html']);
+                    updateHUD('IDLE', '0.0014');
+                    
+                    setTimeout(() => switchTab('chat'), 2000);
+                } else {
+                    addMessage('Critical Error: Neural Sync failed.', 'ai');
+                }
+            } catch (err) {
+                addMessage('Network Failure.', 'ai');
+            }
+        }
+
+        function addMessage(html, type) {
+            const wrapper = document.createElement('div');
+            wrapper.className = `msg-wrapper ${type}`;
+            const icon = document.createElement('div');
+            icon.className = 'msg-icon';
+            icon.innerHTML = type === 'user' ? '<i class="ri-user-line"></i>' : '<i class="ri-robot-2-line" style="color: var(--accent);"></i>';
+            const content = document.createElement('div');
+            content.className = 'msg-content';
+            content.innerHTML = html;
+            wrapper.appendChild(icon);
+            wrapper.appendChild(content);
+            messageBox.appendChild(wrapper);
+            messageBox.scrollTop = messageBox.scrollHeight;
+            return wrapper;
+        }
+
+        function renderOutput(code) {
+            previewEmpty.style.display = 'none';
+            previewIframe.style.display = 'block';
+            const doc = previewIframe.contentWindow.document;
+            doc.open();
+            doc.write(code);
+            doc.close();
+
+            // Inject Visual Click-to-Edit Engine
+            setTimeout(() => {
+                const editScript = doc.createElement('script');
+                editScript.innerHTML = `
+                    document.body.style.cursor = 'url("data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'24\\' height=\\'24\\' viewBox=\\'0 0 24 24\\' fill=\\'none\\' stroke=\\'%2300f2ff\\' stroke-width=\\'2\\'><path d=\\'M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z\\'/></svg>"), auto';
+                    
+                    const editableTags = ['H1', 'H2', 'H3', 'H4', 'H5', 'P', 'SPAN', 'BUTTON', 'A', 'DIV', 'IMG'];
+                    
+                    document.body.addEventListener('mouseover', (e) => {
+                        if(editableTags.includes(e.target.tagName)) {
+                            e.target.style.outline = '2px dashed #00f2ff';
+                            e.target.style.outlineOffset = '2px';
+                            e.target.title = e.target.tagName === 'IMG' ? 'Click to replace image' : 'Click to edit';
+                        }
+                    });
+                    
+                    document.body.addEventListener('mouseout', (e) => {
+                        if(editableTags.includes(e.target.tagName)) {
+                            e.target.style.outline = 'none';
+                        }
+                    });
+
+                    document.body.addEventListener('click', (e) => {
+                        if(editableTags.includes(e.target.tagName)) {
+                            e.preventDefault();
+                            if (e.target.tagName === 'IMG') {
+                                const newSrc = prompt('Enter a new image URL:');
+                                if (newSrc) {
+                                    e.target.src = newSrc;
+                                }
+                            } else {
+                                e.target.setAttribute('contenteditable', 'true');
+                                e.target.focus();
+                            }
+                        }
+                    });
+
+                    document.body.addEventListener('blur', (e) => {
+                        if(e.target.hasAttribute('contenteditable')) {
+                            e.target.removeAttribute('contenteditable');
+                            e.target.style.outline = 'none';
+                        }
+                    }, true);
+                `;
+                doc.body.appendChild(editScript);
+            }, 500);
+        }
+
+        function updateHUD(status, loss) {
+            hudDisplay.innerHTML = `
+                <div class="hud-line"><span>ACTIVE_MODEL</span><span>TRANSFORMER_V4.2</span></div>
+                <div class="hud-line"><span>STATUS</span><span>${status}</span></div>
+                <div class="hud-line"><span>SYNT_LOSS</span><span>${loss}</span></div>
+                <div class="hud-line"><span>SYNT_EPOCH</span><span>${Math.floor(Math.random() * 2000)}</span></div>
+            `;
+        }
+
+        generateBtn.addEventListener('click', triggerSynthesis);
+        promptBox.addEventListener('keydown', (e) => {
+            if(e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                triggerSynthesis();
+            }
+        });
+    </script>
+</body>
+</html>
